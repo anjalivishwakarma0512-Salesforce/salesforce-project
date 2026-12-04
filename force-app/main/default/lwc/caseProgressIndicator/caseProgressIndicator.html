@@ -1,0 +1,32 @@
+<template>
+
+    <!--
+        Display the Case Status as a Lightning Progress Indicator.
+        current-step determines which step is currently active.
+        type="path" displays the progress indicator as a path.
+        variant="base" uses the standard appearance.
+    -->
+
+    <lightning-progress-indicator
+        current-step={caseStatusValue}
+        type="path"
+        variant="base">
+
+        <!--
+            Iterate through all Case Status picklist values.
+            Each picklist value becomes an individual progress step.
+        -->
+
+        <template for:each={statusOptions} for:item="step">
+
+            <lightning-progress-step
+                label={step.label}
+                value={step.value}
+                key={step.value}>
+            </lightning-progress-step>
+
+        </template>
+
+    </lightning-progress-indicator>
+
+</template>

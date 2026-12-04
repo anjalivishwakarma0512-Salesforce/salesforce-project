@@ -1,0 +1,16 @@
+<!-- contactForm.html -->
+<template>
+    <lightning-card title="Create Contact">
+
+        <template if:true={showForm}>
+            <lightning-record-form
+                object-api-name="Contact"
+                fields={fields}
+                mode="edit"
+                onsuccess={handleSuccess}
+                onerror={handleError}>
+            </lightning-record-form>
+        </template>
+
+    </lightning-card>
+</template>

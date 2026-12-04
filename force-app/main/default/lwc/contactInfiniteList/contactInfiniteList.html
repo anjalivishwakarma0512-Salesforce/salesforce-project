@@ -1,0 +1,49 @@
+<!-- <template>
+    <lightning-card title="Contacts" icon-name="standard:contact">
+
+        <template if:true={isInitialLoading}>
+            <div class="slds-p-around_medium">
+                <lightning-spinner
+                    alternative-text="Loading Contacts..."
+                    size="medium">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={hasRecords}>
+
+            <lightning-datatable
+                key-field="Id"
+                data={contacts}
+                columns={columns}
+                hide-checkbox-column
+                enable-infinite-loading={hasMore}
+                onloadmore={handleLoadMore}
+                is-loading={isLoading}>
+            </lightning-datatable>
+
+        </template>
+
+        <template if:true={showNoRecords}>
+            <div class="slds-align_absolute-center slds-p-around_medium">
+                No Contacts found.
+            </div>
+        </template>
+
+        <template if:false={hasMore}>
+            <div class="slds-text-align_center slds-p-around_medium">
+                No more Contacts to load.
+            </div>
+        </template>
+
+    </lightning-card>
+</template> -->
+
+<template>
+    <lightning-card>
+        <div class="slds-var-m-around_medium">
+            <h1 class="slds-text-heading_large slds-var-m-bottom_small">Welcome to Our Community</h1>
+            <p class="slds-text-body_regular">This is a simple paragraph text inside a custom Lightning Web Component built for your Experience Cloud site.</p>
+        </div>
+    </lightning-card>
+</template>

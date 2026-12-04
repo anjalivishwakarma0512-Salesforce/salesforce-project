@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Update Contact">
+
+        <lightning-record-form
+            object-api-name="Contact"
+            record-id={recordId}
+            fields={fields}
+            mode="edit"
+            onsuccess={handleSuccess}
+            onerror={handleError}>
+        </lightning-record-form>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,51 @@
+<template>
+    <div class="slds-grid slds-wrap slds-gutters">
+
+        <template for:each={avCars} for:item="car">
+
+            <div class="slds-col slds-size_1-of-2 slds-p-around_medium" key={car.Id}>
+
+                <div class="car-card slds-card">
+
+                    <div class="car-header">
+                        <h2 class="slds-text-heading_medium">
+                            {car.Model}
+                        </h2>
+                    </div>
+
+                    <div class="slds-card__body slds-card__body_inner">
+
+                        <div class="slds-grid slds-wrap">
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <strong>Transmission:</strong><br />
+                                {car.TransmissionType}
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <strong>Comfort:</strong><br />
+                                {car.Comfort}
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2 slds-m-top_medium">
+                                <strong>Members Allowed:</strong><br />
+                                {car.MembersAllowed}
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2 slds-m-top_medium">
+                                <strong>Rent Per Day:</strong><br />
+                                ₹ {car.RentPerDay}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </template>
+
+    </div>
+</template>

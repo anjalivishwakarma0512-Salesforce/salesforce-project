@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata"
+    fqn="accountCases">
+
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+
+    <targets>
+        <!-- Salesforce Record Page -->
+        <target>lightning__RecordPage</target>
+
+        <!-- Experience Cloud -->
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property
+                name="recordId"
+                type="String"
+                label="Account Record ID"
+                description="The Account Id whose Cases should be displayed"
+            />
+        </targetConfig>
+    </targetConfigs>
+
+</LightningComponentBundle>

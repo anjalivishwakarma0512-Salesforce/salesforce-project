@@ -1,0 +1,28 @@
+.section-header {
+    background: #f3f3f3;
+    padding: 8px 12px;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+}
+
+.section-header h2 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.field {
+    padding: 8px 12px;
+    border-bottom: 1px solid #dddbda;
+    min-height: 55px;
+}
+
+.label {
+    color: #706e6b;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.field p {
+    margin: 0;
+}

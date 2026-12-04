@@ -1,0 +1,100 @@
+<template>
+    <lightning-card title="Related Opportunities" icon-name="standard:opportunity">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Loading -->
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading opportunities"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <!-- Error -->
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-bottom_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <!-- No Records -->
+            <template if:true={showNoRecords}>
+                <div class="slds-text-align_center slds-p-around_medium">
+                    No related opportunities found.
+                </div>
+            </template>
+
+            <!-- Opportunities -->
+            <template if:true={hasOpportunities}>
+
+                <div class="slds-grid slds-wrap">
+
+                    <template
+                        for:each={opportunities}
+                        for:item="opp">
+
+                        <div
+                            key={opp.Id}
+                            class="slds-size_1-of-1 slds-medium-size_1-of-2
+                                   slds-large-size_1-of-3 slds-p-around_x-small">
+
+                            <article class="slds-card record-card">
+
+                                <div class="slds-card__body slds-card__body_inner">
+
+                                    <div class="slds-media">
+
+                                        <div class="slds-media__figure">
+                                            <lightning-icon
+                                                icon-name="standard:opportunity"
+                                                size="small"
+                                                alternative-text="Opportunity">
+                                            </lightning-icon>
+                                        </div>
+
+                                        <div class="slds-media__body">
+
+                                            <h2 class="slds-text-heading_small">
+                                                {opp.Name}
+                                            </h2>
+
+                                            <p class="slds-text-body_small">
+                                                Stage: {opp.StageName}
+                                            </p>
+
+                                            <p class="slds-text-body_small">
+                                                Amount: {opp.Amount}
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <footer class="slds-card__footer">
+
+                                    <lightning-button
+                                        label="Open in New Tab"
+                                        variant="brand"
+                                        data-record-id={opp.Id}
+                                        onclick={handleOpenRecord}>
+                                    </lightning-button>
+
+                                </footer>
+
+                            </article>
+
+                        </div>
+
+                    </template>
+
+                </div>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

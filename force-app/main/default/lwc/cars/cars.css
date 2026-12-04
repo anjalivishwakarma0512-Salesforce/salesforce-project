@@ -1,0 +1,39 @@
+.car-card {
+    border-radius: 12px;
+    border: 1px solid #d8dde6;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.car-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.car-header {
+    background: #0176d3;
+    color: white;
+    padding: 14px;
+    text-align: center;
+}
+
+.car-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.slds-card__body {
+    padding: 18px;
+}
+
+.slds-col {
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+strong {
+    color: #0176d3;
+}

@@ -1,0 +1,217 @@
+<template>
+
+    <lightning-card
+        title="Patient Details"
+        icon-name="standard:contact">
+
+        <template if:true={patient}>
+
+            <div class="slds-p-around_medium">
+
+                <!-- ========================= -->
+                <!-- PATIENT INFORMATION -->
+                <!-- ========================= -->
+
+                <div class="section-header">
+                    <h2>Patient Information</h2>
+                </div>
+
+                <div class="slds-grid slds-wrap">
+
+                    <!-- Patient Name -->
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Patient Name</p>
+                        <p>{patient.Name}</p>
+                    </div>
+
+                    <!-- First Name -->
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">First Name</p>
+                        <p>{patient.First_Name__c}</p>
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Last Name</p>
+                        <p>{patient.Last_Name__c}</p>
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Date of Birth</p>
+
+                        <lightning-formatted-date-time
+                            value={patient.Date_of_Birth__c}
+                            year="numeric"
+                            month="2-digit"
+                            day="2-digit">
+                        </lightning-formatted-date-time>
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Email</p>
+
+                        <lightning-formatted-email
+                            value={patient.Email__c}>
+                        </lightning-formatted-email>
+
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Phone</p>
+
+                        <lightning-formatted-phone
+                            value={patient.Phone__c}>
+                        </lightning-formatted-phone>
+
+                    </div>
+
+                    <!-- Insurance -->
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Insurance Tier</p>
+                        <p>{patient.Insurance_Tier__c}</p>
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- VISIT DETAILS -->
+                <!-- ========================= -->
+
+                <div class="section-header">
+                    <h2>Visit Details</h2>
+                </div>
+
+                <div class="slds-grid slds-wrap">
+
+                    <!-- Total Visits -->
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Total Visits</p>
+                        <p>{patient.Total_Visits__c}</p>
+                    </div>
+
+                    <!-- Last Visit Date -->
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Last Visit Date</p>
+
+                        <lightning-formatted-date-time
+                            value={patient.Last_Visit_Date__c}
+                            year="numeric"
+                            month="2-digit"
+                            day="2-digit">
+                        </lightning-formatted-date-time>
+
+                    </div>
+
+                    <!-- Days Since Last Visit -->
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Days Since Last Visit</p>
+                        <p>{patient.Days_Since_Last_Visit__c}</p>
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- CLINIC INFORMATION -->
+                <!-- ========================= -->
+
+                <div class="section-header">
+                    <h2>Clinic Information</h2>
+                </div>
+
+                <div class="slds-grid slds-wrap">
+
+                    <!-- Home Clinic -->
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Home Clinic</p>
+                        <p>{patient.Home_Clinic__c}</p>
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- MEDICAL INFORMATION -->
+                <!-- ========================= -->
+
+                <!-- <div class="section-header">
+                    <h2>Medical Information</h2>
+                </div>
+
+                <div class="slds-grid slds-wrap">
+
+                    <div class="slds-col slds-size_1-of-1 field">
+
+                        <p class="label">Medical Information</p>
+
+                        <p>
+                            {patient.Medical_Information__c}
+                        </p>
+
+                    </div>
+
+                </div> -->
+
+
+                <!-- ========================= -->
+                <!-- SYSTEM INFORMATION -->
+                <!-- ========================= -->
+
+                <!-- <div class="section-header">
+                    <h2>System Information</h2>
+                </div>
+
+                <div class="slds-grid slds-wrap">
+
+                   
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Owner</p>
+                        <p>{patient.Owner.Name}</p>
+                    </div>
+
+                   
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Currency</p>
+                        <p>{patient.CurrencyIsoCode}</p>
+                    </div>
+
+                  
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Created By</p>
+                        <p>{patient.CreatedBy.Name}</p>
+                    </div>
+ 
+                    <div class="slds-col slds-size_1-of-2 field">
+                        <p class="label">Last Modified By</p>
+                        <p>{patient.LastModifiedBy.Name}</p>
+                    </div>
+
+                </div> -->
+
+            </div>
+
+        </template>
+
+
+        <!-- No patient selected -->
+
+        <template if:false={patient}>
+
+            <div class="slds-p-around_medium">
+
+                <p>
+                    Select a patient to view details.
+                </p>
+
+            </div>
+
+        </template>
+
+    </lightning-card>
+
+</template>

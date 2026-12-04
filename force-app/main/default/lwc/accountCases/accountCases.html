@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="Related Cases">
+        <lightning-datatable
+            key-field="Id"
+            data={cases}
+            columns={columns}
+            draft-values={draftValues}
+            onsave={handleSave}>
+        </lightning-datatable>
+    </lightning-card>
+</template>

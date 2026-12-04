@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Multilingual Label Demo" icon-name="standard:campaign">
+        <div class="slds-p-around_medium">
+            <lightning-combobox
+                name="language"
+                label="Select Language"
+                value={selectedLanguage}
+                options={languageOptions}
+                onchange={handleLanguageChange}
+                class="slds-m-bottom_medium">
+            </lightning-combobox>
+
+            <lightning-formatted-text value={messageText}></lightning-formatted-text>
+        </div>
+    </lightning-card>
+</template>

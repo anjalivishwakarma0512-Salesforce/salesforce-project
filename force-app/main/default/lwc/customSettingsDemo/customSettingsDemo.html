@@ -1,0 +1,50 @@
+<template>
+    <lightning-card title="Phone Codes & Discount Offer Demo" icon-name="standard:settings">
+        <div class="slds-p-around_medium">
+
+            <!-- Section 1: Phone_codes__c (List Custom Setting) -->
+            <h3 class="slds-text-heading_small slds-m-bottom_x-small">1. Phone Number Builder</h3>
+            <div class="slds-grid slds-gutters slds-m-bottom_small">
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-combobox
+                        label="Country"
+                        placeholder="Select Country"
+                        value={selectedCode}
+                        options={countryOptions}
+                        onchange={handleCountryChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_2-of-3">
+                    <lightning-input
+                        type="tel"
+                        label="Phone Number"
+                        placeholder="Enter phone number"
+                        value={phoneNumber}
+                        onchange={handlePhoneChange}>
+                    </lightning-input>
+                </div>
+            </div>
+            <p class="slds-m-bottom_large">
+                <strong>Formatted Phone:</strong> {formattedPhone}
+            </p>
+
+            <!-- Section 2: Discount_Offer__c (Hierarchy Custom Setting) -->
+            <h3 class="slds-text-heading_small slds-m-bottom_x-small">2. User Discount Offer</h3>
+            <div class="slds-box slds-theme_shade slds-m-bottom_small">
+                <p><strong>Customer Type:</strong> {customerType}</p>
+                <p><strong>Flat Discount:</strong> INR {discountAmount}</p>
+            </div>
+
+            <lightning-input
+                type="number"
+                label="Enter Base Price (INR)"
+                value={basePrice}
+                onchange={handlePriceChange}
+                class="slds-m-bottom_small">
+            </lightning-input>
+
+            <p><strong>Final Price After Discount:</strong> INR {finalPrice}</p>
+
+        </div>
+    </lightning-card>
+</template>
